@@ -78,7 +78,26 @@
     <footer>
         <p>© 2026 - Torneos Rocket League</p>
     </footer>
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script>
+  // Tu configuración de Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyAaOGYwBiDs2v9Y7zny4gYgbdoezHNJy98",
+    authDomain: "torneos-rocket-league-5a621.firebaseapp.com",
+    projectId: "torneos-rocket-league-5a621",
+    storageBucket: "torneos-rocket-league-5a621.appspot.com",
+    messagingSenderId: "210254809861",
+    appId: "1:210254809861:web:717d9475dcea455848056c"
+  };
+
+  // Inicializar Firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore(); // base de datos
+</script>
 
     <script src="script.js"></script>
 </body>
+
 </html>

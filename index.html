@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Torneos Rocket League</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Torneos Rocket League</h1>
+        <p>Organiza y compite con tus amigos</p>
+    </header>
+
+    <!-- MENÚ -->
+    <nav>
+        <ul>
+            <li><a href="#torneos">Torneos</a></li>
+            <li><a href="#reglas">Reglas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- SECCIÓN TORNEOS -->
+    <main>
+        <section id="torneos">
+            <h2>Próximos Torneos</h2>
+            <div class="torneo">
+                <h3>Torneo 1</h3>
+                <p>Fecha: Próximamente</p>
+                <button class="inscribirse">Inscribirse</button>
+            </div>
+            <div class="torneo">
+                <h3>Torneo 2</h3>
+                <p>Fecha: Próximamente</p>
+                <button class="inscribirse">Inscribirse</button>
+            </div>
+            <!-- FORMULARIO DE INSCRIPCIÓN -->
+<div id="formulario" class="formulario-oculto">
+    <h3>Formulario de inscripción</h3>
+    <form id="inscripcionForm">
+        <label for="nombre">Nombre del jugador:</label><br>
+        <input type="text" id="nombre" name="nombre" required><br><br>
+
+        <label for="equipo">Nombre del equipo:</label><br>
+        <input type="text" id="equipo" name="equipo" required><br><br>
+
+        <label for="email">Email:</label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <button type="submit">Enviar inscripción</button>
+    </form>
+</div>
+
+        </section>
+
+        <!-- REGLAS -->
+        <section id="reglas">
+            <h2>Reglas</h2>
+            <ul>
+                <li>Máximo 3 jugadores por equipo. (Y dos suplentes permitidos)</li>
+                <li>Duración: 5 minutos por partido.</li>
+                <li>Formato: eliminación directa.</li>
+                <li>Respetar el fair play.</li>
+            </ul>
+        </section>
+
+        <!-- CONTACTO -->
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <p>Discord: <a href="#">tuservidor#1234</a></p>
+            <p>Email: ejemplo@correo.com</p>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 - Torneos Rocket League</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

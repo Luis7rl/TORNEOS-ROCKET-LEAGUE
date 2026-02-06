@@ -1,0 +1,101 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #0b0f1a;
+    color: white;
+    text-align: center;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #1f2a48, #0b0f1a);
+    padding: 50px 20px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2rem;
+    color: #b0c4ff;
+}
+
+/* MENÚ */
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    background-color: #141b2d;
+    padding: 10px 0;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #00b3ff;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: #0090cc;
+}
+
+/* SECCIONES */
+main {
+    padding: 40px 20px;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+.torneo {
+    background-color: #1b2540;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 500px;
+    border-radius: 10px;
+}
+
+/* BOTONES */
+button.inscribirse {
+    background-color: #00b3ff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+button.inscribirse:hover {
+    background-color: #0090cc;
+}
+
+/* REGLAS */
+section#reglas ul {
+    list-style: disc;
+    text-align: left;
+    display: inline-block;
+    margin-top: 10px;
+}
+
+/* FOOTER */
+footer {
+    padding: 20px;
+    background-color: #141b2d;
+    color: #888;
+}

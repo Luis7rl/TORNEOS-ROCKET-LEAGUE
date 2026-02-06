@@ -7,82 +7,60 @@
 </head>
 <body>
 
-    <!-- HEADER -->
-    <header>
-        <h1>Torneos Rocket League</h1>
-        <p>Organiza y compite con tus amigos</p>
-    </header>
+<header>
+    <h1>Torneos Rocket League</h1>
+    <p>Organiza y compite</p>
+</header>
 
-    <!-- MENÚ -->
-    <nav>
-        <ul>
-            <li><a href="#torneos">Torneos</a></li>
-            <li><a href="#reglas">Reglas</a></li>
-            <li><a href="#contacto">Contacto</a></li>
-        </ul>
-    </nav>
+<main>
+    <section id="torneos">
+        <h2>Próximos Torneos</h2>
+        <div class="torneo">
+            <h3>Torneo 1</h3>
+            <p>Fecha: Próximamente</p>
+            <button class="inscribirse">Inscribirse</button>
+        </div>
+        <div class="torneo">
+            <h3>Torneo 2</h3>
+            <p>Fecha: Próximamente</p>
+            <button class="inscribirse">Inscribirse</button>
+        </div>
 
-    <!-- SECCIÓN TORNEOS -->
-    <main>
-        <section id="torneos">
-            <h2>Próximos Torneos</h2>
-            <div class="torneo">
-                <h3>Torneo 1</h3>
-                <p>Fecha: Próximamente</p>
-                <button class="inscribirse">Inscribirse</button>
-            </div>
-            <div class="torneo">
-                <h3>Torneo 2</h3>
-                <p>Fecha: Próximamente</p>
-                <button class="inscribirse">Inscribirse</button>
-            </div>
-            <!-- FORMULARIO DE INSCRIPCIÓN -->
-<div id="formulario" class="formulario-oculto">
-    <h3>Formulario de inscripción</h3>
-    <form id="inscripcionForm">
-        <label for="nombre">Nombre del jugador:</label><br>
-        <input type="text" id="nombre" name="nombre" required><br><br>
+        <!-- FORMULARIO DE INSCRIPCIÓN -->
+        <div id="formulario">
+            <h3>Formulario de inscripción</h3>
+            <form id="inscripcionForm">
+                <label for="nombre">Nombre del jugador:</label><br>
+                <input type="text" id="nombre" name="nombre" required><br><br>
 
-        <label for="equipo">Nombre del equipo:</label><br>
-        <input type="text" id="equipo" name="equipo" required><br><br>
+                <label for="equipo">Nombre del equipo:</label><br>
+                <input type="text" id="equipo" name="equipo" required><br><br>
 
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
 
-        <button type="submit">Enviar inscripción</button>
-    </form>
-</div>
+                <button type="submit">Enviar inscripción</button>
+            </form>
+        </div>
+    </section>
 
-        </section>
+    <!-- SECCIÓN PRIVADA ADMIN -->
+    <div id="admin" class="admin-oculto">
+        <h2>Lista de inscritos</h2>
+        <ul id="listaInscritos"></ul>
+    </div>
+</main>
 
-        <!-- REGLAS -->
-        <section id="reglas">
-            <h2>Reglas</h2>
-            <ul>
-                <li>Máximo 3 jugadores por equipo. (Y dos suplentes permitidos)</li>
-                <li>Duración: 5 minutos por partido.</li>
-                <li>Formato: eliminación directa.</li>
-                <li>Respetar el fair play.</li>
-            </ul>
-        </section>
+<footer>
+    <p>© 2026 - Torneos Rocket League</p>
+</footer>
 
-        <!-- CONTACTO -->
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <p>Discord: <a href="#">tuservidor#1234</a></p>
-            <p>Email: ejemplo@correo.com</p>
-        </section>
-    </main>
-
-    <!-- FOOTER -->
-    <footer>
-        <p>© 2026 - Torneos Rocket League</p>
-    </footer>
-<!-- Firebase SDK -->
+<!-- Firebase SDK (compat version) -->
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+
 <script>
-  // Tu configuración de Firebase
+  // Configuración de Firebase
   const firebaseConfig = {
     apiKey: "AIzaSyAaOGYwBiDs2v9Y7zny4gYgbdoezHNJy98",
     authDomain: "torneos-rocket-league-5a621.firebaseapp.com",
@@ -92,12 +70,80 @@
     appId: "1:210254809861:web:717d9475dcea455848056c"
   };
 
-  // Inicializar Firebase
   firebase.initializeApp(firebaseConfig);
-  const db = firebase.firestore(); // base de datos
+  const db = firebase.firestore();
 </script>
 
-    <script src="script.js"></script>
-</body>
+<script>
+const form = document.getElementById("inscripcionForm");
+const lista = document.getElementById("listaInscritos");
+const adminDiv = document.getElementById("admin");
 
+// Cambia esta contraseña por una tuya segura
+const CONTRASENA_ADMIN = "MiPasswordSecreta";
+
+// Función para mostrar sección admin
+function mostrarAdmin() {
+    const pass = prompt("Introduce la contraseña para ver inscritos:");
+    if(pass === CONTRASENA_ADMIN) {
+        adminDiv.style.display = "block";
+        mostrarInscritos();
+    } else {
+        alert("Contraseña incorrecta");
+    }
+}
+
+// Guardar inscripción en Firebase
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const nombre = document.getElementById("nombre").value;
+    const equipo = document.getElementById("equipo").value;
+    const email = document.getElementById("email").value;
+
+    try {
+        await db.collection("inscripciones").add({
+            nombre,
+            equipo,
+            email,
+            fecha: new Date()
+        });
+        alert(`¡Gracias ${nombre}, tu equipo "${equipo}" ha sido inscrito!`);
+        form.reset();
+    } catch (err) {
+        console.error(err);
+        alert("Error al guardar la inscripción");
+    }
+});
+
+// Mostrar inscritos en la sección admin
+async function mostrarInscritos() {
+    lista.innerHTML = "";
+    const snapshot = await db.collection("inscripciones").orderBy("fecha").get();
+    snapshot.forEach(doc => {
+        const li = document.createElement("li");
+        li.textContent = `${doc.data().nombre} - ${doc.data().equipo} - ${doc.data().email}`;
+        lista.appendChild(li);
+    });
+}
+
+// ------------------------------
+// BOTÓN SECRETO VISIBLE PARA ADMIN
+// ------------------------------
+const botonAdmin = document.createElement("button");
+botonAdmin.textContent = "🔑 Admin";
+botonAdmin.style.position = "fixed";
+botonAdmin.style.bottom = "10px";
+botonAdmin.style.right = "10px";
+botonAdmin.style.padding = "5px 10px";
+botonAdmin.style.backgroundColor = "#ffcc00";
+botonAdmin.style.border = "none";
+botonAdmin.style.borderRadius = "5px";
+botonAdmin.style.cursor = "pointer";
+document.body.appendChild(botonAdmin);
+
+botonAdmin.addEventListener("click", mostrarAdmin);
+</script>
+
+<script src="script.js"></script>
+</body>
 </html>
